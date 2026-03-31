@@ -27,9 +27,7 @@ import UserGroup from '@spectrum-icons/workflow/UserGroup'
 import Star from '@spectrum-icons/workflow/Star'
 import Close from '@spectrum-icons/workflow/Close'
 import Edit from '@spectrum-icons/workflow/Edit'
-
-// Backend API Base URL
-const API_BASE_URL = 'http://127.0.0.1:8000'
+import { API_BASE_URL } from './services/api'
 
 // Styles for HTML content rendering
 const contentStyles = `
@@ -744,7 +742,7 @@ function App() {
             {/* URL Input */}
             <TextField
               label={<span style={{ fontSize: '17px', fontWeight: 600 }}>Enter URL</span>}
-              placeholder="https://example.com/article"
+              placeholder="https://experienceleague.adobe.com/.../content/forms/..."
               value={url}
               onChange={setUrl}
               width="size-5000"

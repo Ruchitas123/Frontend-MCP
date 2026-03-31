@@ -9,8 +9,19 @@
  * - POST /api/rewrite-content - Rewrite content for SEO
  */
 
-// Backend API Base URL
-export const API_BASE_URL = 'http://127.0.0.1:8000'
+// Backend API base URL — must include http:// or https:// (browser fetch requires it)
+function resolveApiBase() {
+  const raw =
+    typeof import.meta.env.VITE_API_BASE_URL === 'string'
+      ? import.meta.env.VITE_API_BASE_URL.trim()
+      : ''
+  const fallback = 'http://127.0.0.1:8000'
+  if (!raw) return fallback
+  if (!/^https?:\/\//i.test(raw)) return fallback
+  return raw.replace(/\/$/, '')
+}
+
+export const API_BASE_URL = resolveApiBase()
 
 /**
  * Health check
